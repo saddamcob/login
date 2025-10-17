@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family:sans-serif;padding:1em">
+    <h3>Niotron Web ↔ App Test</h3>
+    <input id="txt" placeholder="Message to app">
+    <button onclick="sendToApp()">Send to App</button>
+    <p><b>App → Web:</b> <span id="appMsg">none</span></p>
+
+    <script>
+      function sendToApp() {
+        const msg = document.getElementById('txt').value;
+        if (typeof NiotronWebViewInterface !== 'undefined') {
+          NiotronWebViewInterface.setWebViewString(msg);
+          alert('Sent to app: ' + msg);
+        } else {
+          alert('Interface not found — run inside Niotron app');
+        }
+      }
+
+      // this will be called from the app
+      function showMessageFromApp(msg) {
+        document.getElementById('appMsg').textContent = msg;
+      }
+    </script>
+  </body>
+</html>
